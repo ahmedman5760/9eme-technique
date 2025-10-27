@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9 eme technique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9ff;
+        }
+
+        .upload-area:hover {
+            background: #eef0ff;
+            border-color: #764ba2;
+        }
+
+        .upload-area.dragover {
+            background: #e0e4ff;
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .file-types {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .media-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .media-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .media-content {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .pdf-preview {
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .pdf-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .media-info {
+            padding: 15px;
+        }
+
+        .media-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 16px;
+            word-break: break-word;
+        }
+
+        .media-date {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #ff3838;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📤 9 eme technique</h1>
+            <p>تاسعة اساسي 1 </p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">اسحب الملفات هنا أو انقر للاختيار</div>
+                <div class="file-types">الصور • الفيديوهات • ملفات PDF</div>
+                <input type="file" id="fileInput" multiple accept="image/*,video/*,.pdf">
+                <button class="btn" onclick="document.getElementById('fileInput').click()">
+                    اختر الملفات
+                </button>
+            </div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="image">الصور</button>
+            <button class="filter-btn" data-filter="video">الفيديوهات</button>
+            <button class="filter-btn" data-filter="pdf">ملفات PDF</button>
+        </div>
+
+        <div id="mediaContainer"></div>
+    </div>
+
+    <script>
+        let mediaFiles = [];
+        let currentFilter = 'all';
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const mediaContainer = document.getElementById('mediaContainer');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                displayMedia();
+            });
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                const fileType = getFileType(file);
+                if (fileType) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        mediaFiles.unshift({
+                            id: Date.now() + Math.random(),
+                            name: file.name,
+                            type: fileType,
+                            data: e.target.result,
+                            date: new Date().toLocaleString('ar-TN')
+                        });
+                        displayMedia();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            fileInput.value = '';
+        }
+
+        function getFileType(file) {
+            if (file.type.startsWith('image/')) return 'image';
+            if (file.type.startsWith('video/')) return 'video';
+            if (file.type === 'application/pdf') return 'pdf';
+            return null;
+        }
+
+        function displayMedia() {
+            const filteredFiles = currentFilter === 'all' 
+                ? mediaFiles 
+                : mediaFiles.filter(f => f.type === currentFilter);
+
+            if (filteredFiles.length === 0) {
+                mediaContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div>لا توجد ملفات بعد. ابدأ بتحميل ملفاتك!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            mediaContainer.innerHTML = '<div class="media-grid">' + 
+                filteredFiles.map(file => createMediaCard(file)).join('') + 
+                '</div>';
+        }
+
+        function createMediaCard(file) {
+            let mediaContent = '';
+            
+            if (file.type === 'image') {
+                mediaContent = `<img src="${file.data}" alt="${file.name}" class="media-content">`;
+            } else if (file.type === 'video') {
+                mediaContent = `<video src="${file.data}" class="media-content" controls></video>`;
+            } else if (file.type === 'pdf') {
+                mediaContent = `
+                    <div class="pdf-preview">
+                        <div class="pdf-icon">📄</div>
+                        <div>ملف PDF</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="media-card">
+                    ${mediaContent}
+                    <div class="media-info">
+                        <div class="media-name">${file.name}</div>
+                        <div class="media-date">${file.date}</div>
+                        <button class="delete-btn" onclick="deleteMedia(${file.id})">
+                            🗑️ حذف
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function deleteMedia(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                mediaFiles = mediaFiles.filter(f => f.id !== id);
+                displayMedia();
+            }
+        }
+
+        // Make deleteMedia available globally
+        window.deleteMedia = deleteMedia;
+
+        // Initial display
+        displayMedia();
+    </script>
+</body>
+</html>
